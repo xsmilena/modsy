@@ -1,0 +1,492 @@
+import React, { useState, useRef } from 'react';
+import {
+  View,
+  Text,
+  StyleSheet,
+  TouchableOpacity,
+  Image,
+  Dimensions,
+  ScrollView,
+  Modal,
+  Animated,
+} from 'react-native';
+import { LinearGradient } from 'expo-linear-gradient';
+import { useFonts } from 'expo-font';
+
+const { width, height } = Dimensions.get('window');
+
+export default function App() {
+  const [modalVisible, setModalVisible] = useState(false);
+  const [fontsLoaded] = useFonts({
+    'CreatoDisplay-Bold': require('./assets/fonts/CreatoDisplay-Bold.otf'),
+    'CreatoDisplay-Light': require('./assets/fonts/CreatoDisplay-Light.otf'),
+    'CreatoDisplay-MediumItalic': require('./assets/fonts/CreatoDisplay-MediumItalic.otf'),
+    'CreatoDisplay-Regular': require('./assets/fonts/CreatoDisplay-Regular.otf'),
+    'CreatoDisplay-Thin': require('./assets/fonts/CreatoDisplay-Thin.otf'),
+    'Futura-Bold': require('./assets/fonts/Futura-Bold.otf'),
+  });
+
+  // ✅ Valor animado para rotação (em graus)
+  const rotation = useRef(new Animated.Value(0)).current;
+
+  // ✅ Função de giro natural
+  const spin = () => {
+    // Reseta para 0 (caso esteja em outra posição)
+    rotation.setValue(0);
+    
+    // Anima para 360° com spring (movimento natural)
+    Animated.spring(rotation, {
+      toValue: 180,
+      speed: 5,        // velocidade (maior = mais rápido)
+      bounciness: 8,    // quão "elástico" é (0 = sem quica, 8 = suave)
+      useNativeDriver: true,
+    }).start();
+  };
+
+  if (!fontsLoaded) {
+    return null;
+  }
+
+
+  return (
+    <LinearGradient
+      colors={['#050505', '#050505']}
+      style={styles.container}
+    >
+      <Image
+        source={require('./assets/bola1.png')}
+        style={styles.backgroundImage1}
+        resizeMode="cover"
+      />
+      <Image
+        source={require('./assets/bola2.png')}
+        style={styles.backgroundImage2}
+        resizeMode="cover"
+      />
+      <Image
+        source={require('./assets/logo.png')}
+        style={styles.logoImage}
+        resizeMode="contain"
+      />
+
+      <View style={styles.buttonRow}>
+        <TouchableOpacity style={styles.circleButton}>
+          <Image
+            source={require('./assets/microfone.png')}
+            style={styles.microfone}
+            resizeMode="contain"
+          />
+        </TouchableOpacity>
+
+        {/* ✅ Botão de help com ação */}
+        <TouchableOpacity
+          style={styles.squareButton}
+          onPress={() => setModalVisible(true)} // Abre o modal
+        >
+          <Image
+            source={require('./assets/help.png')}
+            style={styles.help}
+            resizeMode="contain"
+          />
+        </TouchableOpacity>
+      </View>
+
+      <TouchableOpacity
+        style={styles.largeButton}
+        onPress={spin} // ✅ dispara o giro natural
+        activeOpacity={0.8}
+      >
+        <Animated.Image
+          source={require('./assets/girar.png')}
+          style={[
+            styles.Button,
+            {
+              transform: [
+                {
+                  rotate: rotation.interpolate({
+                    inputRange: [0, 360],
+                    outputRange: ['0deg', '360deg'],
+                  }),
+                },
+              ],
+            },
+          ]}
+          resizeMode="contain"
+        />
+      </TouchableOpacity>
+
+      <View style={styles.bottomBar}>
+        <TouchableOpacity style={[styles.bottomButton, styles.activeButton]}>
+          <Image
+            source={require('./assets/house.png')}
+            style={styles.icon}
+            resizeMode="contain"
+          />
+          <Text style={styles.bottomText}>início</Text>
+        </TouchableOpacity>
+        <TouchableOpacity style={styles.bottomButton}>
+          <Image
+            source={require('./assets/cabide.png')}
+            style={styles.icon2}
+            resizeMode="contain"
+          />
+        </TouchableOpacity>
+      </View>
+
+      {/* ✅ Modal de ajuda */}
+      <Modal
+        animationType="slide"
+        transparent={true}
+        visible={modalVisible}
+        onRequestClose={() => setModalVisible(false)}
+      >
+        <LinearGradient
+          colors={['#11001E', '#11001E']}
+          style={styles.modalContainer}
+        >
+            <Image
+        source={require('./assets/bola3.png')}
+        style={styles.backgroundImage3}
+        resizeMode="cover"
+      />
+          {/* Botão de fechar */}
+          <TouchableOpacity
+            style={styles.closeButton}
+            onPress={() => setModalVisible(false)}
+          >
+            <Text style={styles.closeIcon}>✕</Text>
+          </TouchableOpacity>
+
+          <Text style={styles.modalTitle}>Manual de uso do{'\n'}App Modsy</Text>
+          
+          <Text style={styles.modalSubtitle}>
+            Bem-vindo ao Modsy - sua assistente{'\n'}inteligente para se vestir com autonomia!
+          </Text>
+
+          <ScrollView style={styles.modalContent}>
+            {/* Passo 1 */}
+            <View style={styles.step}>
+              <View style={styles.stepIconContainer}>
+                <Image
+                  source={require('./assets/microfone.png')}
+                  style={styles.stepIcon}
+                />
+              </View>
+              <View style={styles.stepTextContainer}>
+                <Text style={styles.stepTitle}>Escolha seu look por voz:</Text>
+                <Text style={styles.stepDescription}>
+                  Toque no ícone do microfone e diga: "Roupa do trabalho", "Combinação 2".
+                </Text>
+              </View>
+            </View>
+
+            {/* Passo 2 */}
+            <View style={styles.step}>
+              <View style={styles.stepNumberContainer}>
+                <Text style={styles.stepNumber}>2</Text>
+              </View>
+              <View style={styles.stepTextContainer}>
+                <Text style={styles.stepTitle}>Escolha seu look por toque (Braille)</Text>
+                <Text style={styles.stepDescription}>
+                  Toque nos botões numerados de 1 a 4 no painel:
+                  {'\n'}• Cada número corresponde a uma combinação pré-cadastrada.
+                </Text>
+              </View>
+            </View>
+
+            {/* Passo 3 */}
+            <View style={styles.step}>
+              <View style={styles.stepNumberContainer}>
+                <Text style={styles.stepNumber}>3</Text>
+              </View>
+              <View style={styles.stepTextContainer}>
+                <Text style={styles.stepTitle}>Descubra o que tem no seu guarda-roupa</Text>
+                <Text style={styles.stepDescription}>
+                  Na página do guarda roupa, clique no ícone de + e use a câmera do celular para tirar uma foto de qualquer peça.
+                </Text>
+              </View>
+            </View>
+
+            {/* Passo 4 */}
+            <View style={styles.step}>
+              <View style={styles.stepNumberContainer}>
+                <Text style={styles.stepNumber}>4</Text>
+              </View>
+              <View style={styles.stepTextContainer}>
+                <Text style={styles.stepTitle}>Gire o guarda-roupa automaticamente</Text>
+                <Text style={styles.stepDescription}>
+                  Após escolher seu look, toque no botão "Girar Guarda-Roupa" 🔄.
+                  {'\n'}• O guarda-roupa girará até posicionar exatamente a combinação que você escolheu.
+                </Text>
+              </View>
+            </View>
+          </ScrollView>
+
+          <TouchableOpacity
+            style={styles.footerButton}
+            onPress={() => setModalVisible(false)}
+          >
+            <Text style={styles.footerButtonText}>
+              Antes de começar, peça ajuda a alguém para cadastrar suas combinações favoritas no app
+            </Text>
+          </TouchableOpacity>
+        </LinearGradient>
+      </Modal>
+    </LinearGradient>
+  );
+}
+
+// Seus estilos existentes + novos estilos do modal
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+    padding: 35,
+  },
+  backgroundImage1: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    width: 230,
+    height: 400,
+    marginTop: 180,
+  },
+  backgroundImage2: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    width: 200,
+    height: 470,
+    marginTop: 430,
+    marginLeft: 210,
+  },
+  logoImage: {
+    width: 350,
+    height: 110,
+    marginBottom: 130,
+  },
+  Button: {
+    width: 250,
+    height: 180,
+  },
+  microfone: {
+    width: 70,
+    height: 70,
+  },
+  help: {
+    width: 80,
+    height: 80,
+  },
+  buttonRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    width: '80%',
+    marginBottom: 20,
+  },
+  circleButton: {
+    width: 124,
+    height: 124,
+    backgroundColor: 'rgba(168, 156, 242, 0.25)',
+    justifyContent: 'center',
+    alignItems: 'center',
+    borderRadius: 100,
+    borderWidth: 1,
+    borderColor: '#A89CF2',
+    overflow: 'hidden',
+    shadowColor: '#fff',
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.1,
+    shadowRadius: 10,
+    elevation: 0,
+  },
+  squareButton: {
+    width: 130,
+    height: 121,
+    borderRadius: 30,
+    backgroundColor: 'rgba(168, 156, 242, 0.25)',
+    justifyContent: 'center',
+    alignItems: 'center',
+    borderWidth: 1,
+    borderColor: '#A89CF2',
+  },
+  largeButton: {
+    width: 276,
+    height: 220,
+    borderRadius: 30,
+    backgroundColor: 'rgba(168, 156, 242, 0.25)',
+    justifyContent: 'center',
+    alignItems: 'center',
+    borderWidth: 1,
+    borderColor: '#A89CF2',
+    marginBottom: 210,
+  },
+  icon: {
+    width: 20,
+    height: 20,
+  },
+  icon2: {
+    width: 26,
+    height: 20,
+    marginLeft: 5,
+  },
+  bottomBar: {
+    position: 'absolute',
+    bottom: 50,
+    left: 20,
+    right: 20,
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: '#050505',
+    borderRadius: 40,
+    paddingHorizontal: 10,
+    paddingVertical: 5,
+    width: 215,
+    height: 70,
+    marginLeft: 75,
+    justifyContent: 'center',
+  },
+  bottomButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingVertical: 10,
+    paddingHorizontal: 15,
+    borderRadius: 40,
+  },
+  activeButton: {
+    backgroundColor: '#A89CF2',
+    width: 120,
+    height: 45,
+  },
+  bottomText: {
+    color: '#000000',
+    fontSize: 15,
+    marginLeft: 10,
+    fontWeight: 'bold',
+  },
+
+  // ✅ Estilos do modal
+  modalContainer: {
+    flex: 1,
+    padding: 20,
+    paddingTop: 50,
+    paddingBottom: 80,
+    position: 'relative',
+  },
+  backgroundImage3: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    width: 200,
+    height: 470,
+    marginTop: 430,
+    marginLeft: 210,
+  },
+  closeButton: {
+    position: 'absolute',
+    top: 15,
+    right: 15,
+    width: 30,
+    height: 30,
+    justifyContent: 'center',
+    alignItems: 'center',
+    zIndex: 10,
+  },
+  closeIcon: {
+    fontSize: 24,
+    color: '#ffffff',
+  },
+  modalTitle: {
+    fontSize: 30,
+    fontWeight: 'bold',
+    color: '#ffffff',
+    marginBottom: 10,
+    textAlign: 'left',
+    fontFamily: 'Extra-Bold',
+  },
+  modalSubtitle: {
+    fontSize: 18,
+    color: '#ffffff',
+    marginBottom: 30,
+    textAlign: 'left',
+    lineHeight: 22,
+    fontFamily: 'CreatoDisplay-Regular',
+  },
+  modalContent: {
+    flex: 1,
+    marginBottom: 20,
+  },
+  step: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    marginBottom: 25,
+    paddingHorizontal: 10,
+  },
+  stepIconContainer: {
+    width: 68,
+    height: 65,
+    borderRadius: 40,
+    backgroundColor: '#A89CF2',
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginRight: 15,
+  },
+  stepNumberContainer: {
+    width: 25,
+    height: 25,
+    borderRadius: 45,
+    backgroundColor: 'rgb(255, 255, 255)',
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginRight: 15,
+  },
+  stepNumber: {
+    fontSize: 15,
+    fontWeight: 'bold',
+    color: 'black',
+  },
+  stepIcon: {
+    width: 35,
+    height: 35,
+    tintColor: '#ffffff',
+  },
+  stepTextContainer: {
+    flex: 1,
+  },
+  stepTitle: {
+    fontSize: 18,
+    fontWeight: 'bold',
+    color: '#ffffff',
+    marginBottom: 5,
+    fontFamily: 'CreatoDisplay-Bold'
+  },
+  stepDescription: {
+    fontSize: 15,
+    color: '#ffffff',
+    lineHeight: 20,
+    fontFamily: 'CreatoDisplay-Regular'
+  },
+  footerButton: {
+    position: 'absolute',
+    bottom: 20,
+    left: 20,
+    right: 20,
+    backgroundColor: '#A89CF2',
+    borderRadius: 30,
+    paddingVertical: 10,
+    paddingHorizontal: 10,
+    alignItems: 'center',
+    shadowColor: '#8A38F5',
+
+    shadowRadius: 28, // ✅ este é o "blur"
+  
+    // Sombra para Android (aproximação)
+    elevation: 10,
+  },
+  footerButtonText: {
+    fontSize: 15,
+    fontWeight: 'bold',
+    color: '#ffffff',
+    textAlign: 'center',
+  },
+});
