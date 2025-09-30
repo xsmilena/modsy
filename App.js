@@ -1,4 +1,4 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import {
   View,
   Text,
@@ -12,7 +12,7 @@ import {
 } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useFonts } from 'expo-font';
-
+import { Audio } from 'expo-av';
 
 const { width, height } = Dimensions.get('window');
 
@@ -28,19 +28,78 @@ export default function App() {
     'Futura-Bold': require('./assets/fonts/Futura-Bold.otf'),
   });
 
+  // ✅ Estados de áudio
+  const [isMicrophoneOn, setIsMicrophoneOn] = useState(false);
+  const [sound, setSound] = useState();
+  const [helpSound, setHelpSound] = useState();
+  const [rotateSound, setRotateSound] = useState(); // ✅ Novo estado para o som de girar
+
+  // ✅ Limpeza dos sons ao desmontar
+  useEffect(() => {
+    return () => {
+      if (sound) sound.unloadAsync();
+      if (helpSound) helpSound.unloadAsync();
+      if (rotateSound) rotateSound.unloadAsync(); // ✅ Incluído
+    };
+  }, [sound, helpSound, rotateSound]);
+
+  // ✅ Função para alternar microfone com som
+  const toggleMicrophone = async () => {
+    if (sound) {
+      await sound.unloadAsync();
+    }
+
+    const soundFile = isMicrophoneOn
+      ? require('./assets/sounds/microfone_desligado.mp3')
+      : require('./assets/sounds/microfone_ligado.mp3');
+
+    const { sound: newSound } = await Audio.Sound.createAsync(soundFile);
+    setSound(newSound);
+    await newSound.playAsync();
+
+    setIsMicrophoneOn(!isMicrophoneOn);
+  };
+
+  // ✅ Função para tocar o som do manual de uso
+  const playHelpSound = async () => {
+    if (helpSound) {
+      await helpSound.unloadAsync();
+    }
+
+    const { sound: newSound } = await Audio.Sound.createAsync(
+      require('./assets/sounds/manual_de_uso.mp3')
+    );
+    setHelpSound(newSound);
+    await newSound.playAsync();
+    setModalVisible(true);
+  };
+
+  // ✅ Função para tocar som de girar + executar animação
+  const playRotateSound = async () => {
+    if (rotateSound) {
+      await rotateSound.unloadAsync();
+    }
+
+    const { sound: newSound } = await Audio.Sound.createAsync(
+      require('./assets/sounds/girando_o_guarda_roupa.mp3') // ✅ Nome do arquivo conforme solicitado
+    );
+    setRotateSound(newSound);
+    await newSound.playAsync();
+
+    // ✅ Só depois de tocar o som, executa a rotação
+    spin();
+  };
+
   // ✅ Valor animado para rotação (em graus)
   const rotation = useRef(new Animated.Value(0)).current;
 
-  // ✅ Função de giro natural
+  // ✅ Função de giro natural (mantida igual)
   const spin = () => {
-    // Reseta para 0 (caso esteja em outra posição)
     rotation.setValue(0);
-    
-    // Anima para 360° com spring (movimento natural)
     Animated.spring(rotation, {
       toValue: 180,
-      speed: 5,        // velocidade (maior = mais rápido)
-      bounciness: 8,    // quão "elástico" é (0 = sem quica, 8 = suave)
+      speed: 5,
+      bounciness: 8,
       useNativeDriver: true,
     }).start();
   };
@@ -48,7 +107,6 @@ export default function App() {
   if (!fontsLoaded) {
     return null;
   }
-
 
   return (
     <LinearGradient
@@ -72,7 +130,7 @@ export default function App() {
       />
 
       <View style={styles.buttonRow}>
-        <TouchableOpacity style={styles.circleButton}>
+        <TouchableOpacity style={styles.circleButton} onPress={toggleMicrophone}>
           <Image
             source={require('./assets/microfone.png')}
             style={styles.microfone}
@@ -80,10 +138,9 @@ export default function App() {
           />
         </TouchableOpacity>
 
-        {/* ✅ Botão de help com ação */}
         <TouchableOpacity
           style={styles.squareButton}
-          onPress={() => setModalVisible(true)} // Abre o modal
+          onPress={playHelpSound}
         >
           <Image
             source={require('./assets/help.png')}
@@ -93,9 +150,10 @@ export default function App() {
         </TouchableOpacity>
       </View>
 
+      {/* ✅ Botão de girar agora usa playRotateSound */}
       <TouchableOpacity
         style={styles.largeButton}
-        onPress={spin} // ✅ dispara o giro natural
+        onPress={playRotateSound} // ✅ Alterado aqui
         activeOpacity={0.8}
       >
         <Animated.Image
@@ -116,7 +174,6 @@ export default function App() {
           resizeMode="contain"
         />
       </TouchableOpacity>
-
       <View style={styles.bottomBar}>
         <TouchableOpacity style={[styles.bottomButton, styles.activeButton]}>
           <Image
