@@ -13,6 +13,7 @@ import {
 import { LinearGradient } from 'expo-linear-gradient';
 import { useFonts } from 'expo-font';
 
+
 const { width, height } = Dimensions.get('window');
 
 export default function App() {
@@ -21,6 +22,7 @@ export default function App() {
     'CreatoDisplay-Bold': require('./assets/fonts/CreatoDisplay-Bold.otf'),
     'CreatoDisplay-Light': require('./assets/fonts/CreatoDisplay-Light.otf'),
     'CreatoDisplay-MediumItalic': require('./assets/fonts/CreatoDisplay-MediumItalic.otf'),
+    'CreatoDisplay-Medium': require('./assets/fonts/CreatoDisplay-Medium.otf'),
     'CreatoDisplay-Regular': require('./assets/fonts/CreatoDisplay-Regular.otf'),
     'CreatoDisplay-Thin': require('./assets/fonts/CreatoDisplay-Thin.otf'),
     'Futura-Bold': require('./assets/fonts/Futura-Bold.otf'),
@@ -149,6 +151,11 @@ export default function App() {
         style={styles.backgroundImage3}
         resizeMode="cover"
       />
+        <Image
+        source={require('./assets/bola4.png')}
+        style={styles.backgroundImage4}
+        resizeMode="cover"
+      />
           {/* Botão de fechar */}
           <TouchableOpacity
             style={styles.closeButton}
@@ -186,10 +193,10 @@ export default function App() {
                 <Text style={styles.stepNumber}>2</Text>
               </View>
               <View style={styles.stepTextContainer}>
-                <Text style={styles.stepTitle}>Escolha seu look por toque (Braille)</Text>
+                <Text style={styles.stepTitle}>Escolha seu look por toque{'\n'}(Braille)</Text>
                 <Text style={styles.stepDescription}>
-                  Toque nos botões numerados de 1 a 4 no painel:
-                  {'\n'}• Cada número corresponde a uma combinação pré-cadastrada.
+                  Toque nos botões numerados de 1 a 4{'\n'}no painel:
+                  {'\n'}   •  Cada número corresponde a uma{'\n'}      combinação pré-cadastrada.
                 </Text>
               </View>
             </View>
@@ -202,7 +209,7 @@ export default function App() {
               <View style={styles.stepTextContainer}>
                 <Text style={styles.stepTitle}>Descubra o que tem no seu guarda-roupa</Text>
                 <Text style={styles.stepDescription}>
-                  Na página do guarda roupa, clique no ícone de + e use a câmera do celular para tirar uma foto de qualquer peça.
+                  Na página do guarda roupa, clique no{'\n'}ícone de + e use a câmera do celular{'\n'}para tirar uma foto de qualquer peça.
                 </Text>
               </View>
             </View>
@@ -215,8 +222,8 @@ export default function App() {
               <View style={styles.stepTextContainer}>
                 <Text style={styles.stepTitle}>Gire o guarda-roupa automaticamente</Text>
                 <Text style={styles.stepDescription}>
-                  Após escolher seu look, toque no botão "Girar Guarda-Roupa" 🔄.
-                  {'\n'}• O guarda-roupa girará até posicionar exatamente a combinação que você escolheu.
+                  Após escolher seu look, toque no botão{'\n'}"Girar Guarda-Roupa" 🔄.
+                  {'\n'}   •  O guarda-roupa girará até posicionar {'\n'}      exatamente a combinação que você{'\n'}      escolheu.
                 </Text>
               </View>
             </View>
@@ -373,13 +380,20 @@ const styles = StyleSheet.create({
     paddingBottom: 80,
     position: 'relative',
   },
-  backgroundImage3: {
+   backgroundImage3: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    width: 230,
+    height: 400,
+  },
+   backgroundImage4: {
     position: 'absolute',
     top: 0,
     left: 0,
     width: 200,
-    height: 470,
-    marginTop: 430,
+    height: 400,
+    marginTop: 460,
     marginLeft: 210,
   },
   closeButton: {
@@ -400,17 +414,19 @@ const styles = StyleSheet.create({
     fontSize: 30,
     fontWeight: 'bold',
     color: '#ffffff',
-    marginBottom: 10,
+    marginBottom: 15,
     textAlign: 'left',
     fontFamily: 'Extra-Bold',
+    paddingLeft: 10
   },
   modalSubtitle: {
-    fontSize: 18,
+    fontSize: 16,
     color: '#ffffff',
-    marginBottom: 30,
+    marginBottom: 40,
     textAlign: 'left',
     lineHeight: 22,
     fontFamily: 'CreatoDisplay-Regular',
+    paddingLeft: 10
   },
   modalContent: {
     flex: 1,
@@ -419,12 +435,12 @@ const styles = StyleSheet.create({
   step: {
     flexDirection: 'row',
     alignItems: 'flex-start',
-    marginBottom: 25,
+    marginBottom: 40,
     paddingHorizontal: 10,
   },
   stepIconContainer: {
-    width: 68,
-    height: 65,
+    width: 70,
+    height: 70,
     borderRadius: 40,
     backgroundColor: '#A89CF2',
     justifyContent: 'center',
@@ -439,49 +455,55 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     marginRight: 15,
+    marginLeft: 5,
   },
   stepNumber: {
-    fontSize: 15,
+    fontSize: 18,
     fontWeight: 'bold',
     color: 'black',
+    fontFamily: 'Extra-Bold',
+    alignItems: 'center'
   },
   stepIcon: {
-    width: 35,
-    height: 35,
+    width: 45,
+    height: 45,
     tintColor: '#ffffff',
   },
   stepTextContainer: {
     flex: 1,
   },
   stepTitle: {
-    fontSize: 18,
-    fontWeight: 'bold',
+    fontSize: 17,
     color: '#ffffff',
-    marginBottom: 5,
-    fontFamily: 'CreatoDisplay-Bold'
+    marginBottom: 7,
+    fontFamily: 'CreatoDisplay-Bold',
+    letterSpacing: 1,
   },
   stepDescription: {
     fontSize: 15,
     color: '#ffffff',
     lineHeight: 20,
-    fontFamily: 'CreatoDisplay-Regular'
+    fontFamily: 'CreatoDisplay-Regular',
   },
   footerButton: {
-    position: 'absolute',
-    bottom: 20,
-    left: 20,
-    right: 20,
-    backgroundColor: '#A89CF2',
-    borderRadius: 30,
-    paddingVertical: 10,
-    paddingHorizontal: 10,
-    alignItems: 'center',
-    shadowColor: '#8A38F5',
+  position: 'absolute',
+  bottom: 30,
+  left: 20,
+  right: 20,
+  backgroundColor: '#A89CF2',
+  borderRadius: 30,
+  paddingVertical: 8,
+  paddingHorizontal: 15,
+  alignItems: 'center',
 
-    shadowRadius: 28, // ✅ este é o "blur"
-  
-    // Sombra para Android (aproximação)
-    elevation: 10,
+  // ✅ Sombra para iOS (com blur e opacidade)
+  shadowColor: '#8A38F5', // cor roxa vibrante
+  shadowOffset: { width: 0, height: 4 },
+  shadowOpacity: 0.7,     // aumenta a visibilidade da sombra
+  shadowRadius: 10,       // aumenta o "blur" — essencial para o efeito glow
+  borderWidth: 2,
+     borderColor: 'rgba(138, 56, 245, 0.6)', 
+  elevation: 16, 
   },
   footerButtonText: {
     fontSize: 15,
