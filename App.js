@@ -114,17 +114,17 @@ export default function App() {
       style={styles.container}
     >
       <Image
-        source={require('./assets/bola1.png')}
+        source={require('./assets/images/bola1.png')}
         style={styles.backgroundImage1}
         resizeMode="cover"
       />
       <Image
-        source={require('./assets/bola2.png')}
+        source={require('./assets/images/bola2.png')}
         style={styles.backgroundImage2}
         resizeMode="cover"
       />
       <Image
-        source={require('./assets/logo.png')}
+        source={require('./assets/images/logo.png')}
         style={styles.logoImage}
         resizeMode="contain"
       />
@@ -132,7 +132,7 @@ export default function App() {
       <View style={styles.buttonRow}>
         <TouchableOpacity style={styles.circleButton} onPress={toggleMicrophone}>
           <Image
-            source={require('./assets/microfone.png')}
+            source={require('./assets/images/microfone.png')}
             style={styles.microfone}
             resizeMode="contain"
           />
@@ -143,7 +143,7 @@ export default function App() {
           onPress={playHelpSound}
         >
           <Image
-            source={require('./assets/help.png')}
+            source={require('./assets/images/help.png')}
             style={styles.help}
             resizeMode="contain"
           />
@@ -157,7 +157,7 @@ export default function App() {
         activeOpacity={0.8}
       >
         <Animated.Image
-          source={require('./assets/girar.png')}
+          source={require('./assets/images/girar.png')}
           style={[
             styles.Button,
             {
@@ -177,7 +177,7 @@ export default function App() {
       <View style={styles.bottomBar}>
         <TouchableOpacity style={[styles.bottomButton, styles.activeButton]}>
           <Image
-            source={require('./assets/house.png')}
+            source={require('./assets/images/house.png')}
             style={styles.icon}
             resizeMode="contain"
           />
@@ -185,7 +185,7 @@ export default function App() {
         </TouchableOpacity>
         <TouchableOpacity style={styles.bottomButton}>
           <Image
-            source={require('./assets/cabide.png')}
+            source={require('./assets/images/cabide.png')}
             style={styles.icon2}
             resizeMode="contain"
           />
@@ -204,12 +204,12 @@ export default function App() {
           style={styles.modalContainer}
         >
             <Image
-        source={require('./assets/bola3.png')}
+        source={require('./assets/images/bola3.png')}
         style={styles.backgroundImage3}
         resizeMode="cover"
       />
         <Image
-        source={require('./assets/bola4.png')}
+        source={require('./assets/images/bola4.png')}
         style={styles.backgroundImage4}
         resizeMode="cover"
       />
@@ -232,7 +232,7 @@ export default function App() {
             <View style={styles.step}>
               <View style={styles.stepIconContainer}>
                 <Image
-                  source={require('./assets/microfone.png')}
+                  source={require('./assets/images/microfone.png')}
                   style={styles.stepIcon}
                 />
               </View>

@@ -4,11 +4,11 @@
     "slug": "modsy",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/Modsy.png",
+    "icon": "./assets/images/Modsy.png",
     "userInterfaceStyle": "light",
     "newArchEnabled": true,
     "splash": {
-      "image": "./assets/Modsy.png",
+      "image": "./assets/images/Modsy.png",
       "resizeMode": "contain",
       "backgroundColor": "#ffffff"
     },
@@ -18,13 +18,13 @@
     "android": {
       "package": "com.modsy.app",
       "adaptiveIcon": {
-        "foregroundImage": "./assets/Modsy.png",
+        "foregroundImage": "./assets/images/Modsy.png",
         "backgroundColor": "#ffffff"
       },
       "edgeToEdgeEnabled": true
     },
     "web": {
-      "favicon": "./assets/Modsy.png"
+      "favicon": "./assets/images/Modsy.png"
     },
     "plugins": [
       "expo-font",
